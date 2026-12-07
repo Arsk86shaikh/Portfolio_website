@@ -30,15 +30,26 @@ const EXPERIENCE_DATA = [
       "Assisted with deployment workflows, user onboarding, troubleshooting, and day-to-day technical support.",
       "Prepared Excel-based reports to track task progress and maintenance activities, collaborating with team members to improve application quality and functionality.",
     ],
-    techStack: [
-      "Application Testing",
+    technicalSkills: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JavaScript",
+      "HTML5 & CSS3",
+      "Tailwind CSS",
+      "REST APIs",
+      "Git & GitHub",
+      "Microsoft Excel",
+    ],
+    roleFocus: [
+      "Web & Mobile Testing",
       "Debugging & Maintenance",
       "Small-Level Development",
       "QA Collaboration",
       "Deployment Support",
       "User Onboarding",
       "Tech Support",
-      "Excel Reporting",
     ],
   },
   {
@@ -56,7 +67,20 @@ const EXPERIENCE_DATA = [
       "Organized peer programming and Data Structures & Algorithms (DSA) problem-solving sessions.",
       "Fostered a collaborative developer community focused on continuous learning and practical project delivery.",
     ],
-    techStack: ["Full Stack", "DSA", "Peer Programming", "Team Leadership", "Web Projects"],
+    technicalSkills: [
+      "MERN Stack",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "DSA",
+      "Git & GitHub",
+    ],
+    roleFocus: [
+      "Team Leadership",
+      "Peer Programming",
+      "Web Projects",
+      "Mentorship",
+    ],
   },
 ];
 
@@ -173,21 +197,40 @@ const Experience = () => {
                   </ul>
                 </div>
 
-                {/* Tech Stack */}
-                <div className="pt-4 border-t border-gray-800">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">
-                    <Code2 className="w-4 h-4 text-amber-500" />
-                    <span>Core Technologies &amp; Focus</span>
+                {/* Technical Skills & Role Focus */}
+                <div className="pt-4 border-t border-gray-800 space-y-4">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2.5">
+                      <Code2 className="w-4 h-4 text-amber-500" />
+                      <span>Technical Skills</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.technicalSkills.map((skill, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 bg-amber-500/10 text-amber-300 text-xs font-medium rounded-full border border-amber-500/30 group-hover:border-amber-500/60 transition-colors"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    {exp.techStack.map((tech, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 bg-gray-800 text-gray-300 text-xs font-medium rounded-full border border-gray-700 group-hover:border-amber-500/40 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2.5">
+                      <Layers className="w-4 h-4 text-amber-500" />
+                      <span>Role Focus</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {exp.roleFocus.map((item, idx) => (
+                        <span
+                          key={idx}
+                          className="px-3 py-1 bg-gray-800 text-gray-300 text-xs font-medium rounded-full border border-gray-700 group-hover:border-amber-500/40 transition-colors"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
