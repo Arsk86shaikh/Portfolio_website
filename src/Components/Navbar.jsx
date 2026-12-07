@@ -1,19 +1,18 @@
 import React, { useState, useEffect } from "react";
+import { FileDown } from "lucide-react";
 
 const navLinks = [
-  { href: "#skillsection", label: "Skills" },
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skillsection", label: "Skills" },
   { href: "#education", label: "Education" },
-  { href: "#certificates", label: "Certificates" },
   { href: "#projects", label: "Projects" },
+  { href: "#certificates", label: "Certificates" },
   { href: "/Resume.pdf", label: "Resume", download: true },
   { href: "#contact", label: "Contact Me" },
 ];
 
-const sidebarLinks = [
-  ...navLinks.slice(0, 6),
-  { href: "#contact", label: "Contact Me" }
-];
+const sidebarLinks = navLinks;
 
 export default function Navbar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -156,16 +155,16 @@ export default function Navbar() {
           {/* Action buttons (no stagger animation) */}
           <div className="flex flex-col gap-3 pt-6 border-t border-amber-500/30">
             <a
-              href="#ContactMe"
-              className="bg-amber-500 hover:bg-amber-600 text-black font-semibold py-3 px-6 rounded-lg 
+              href="#contact"
+              className="bg-amber-500 hover:bg-amber-600 text-black font-semibold py-3 px-6 rounded-lg text-center
                 transition-all duration-300 hover:shadow-lg hover:shadow-amber-500/50 hover:scale-105"
               onClick={closeSidebar}
             >
               Contact Me
             </a>
             <a
-              href="#opensource"
-              className="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg 
+              href="#projects"
+              className="bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg text-center
                 border border-amber-500/30 transition-all duration-300 hover:border-amber-500 hover:scale-105"
               onClick={closeSidebar}
             >
@@ -179,7 +178,8 @@ export default function Navbar() {
               download
               onClick={closeSidebar}
             >
-              <span>📄</span> Download Resume
+              <FileDown className="w-4 h-4" />
+              <span>Download Resume</span>
             </a>
           </div>
         </div>

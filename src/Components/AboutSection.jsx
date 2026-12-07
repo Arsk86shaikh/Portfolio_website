@@ -1,4 +1,15 @@
 import React, { useState } from 'react';
+import {
+  Award,
+  Briefcase,
+  Building2,
+  Code2,
+  GraduationCap,
+  Landmark,
+  Mail,
+  MapPin,
+  Users,
+} from 'lucide-react';
 
 const About = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -6,23 +17,26 @@ const About = () => {
   // Structured data
   const aboutData = {
     name: "Ab Raheman Shaikh",
-    role: "Full Stack Developer",
+    role: "Application Trainee Intern @ TechTech | Software Development Engineer",
+    headline: "B.Tech CSE Graduate | MERN Stack Developer | React.js | Node.js | Team Lead @ DDSC",
     email: "ar4868904@gmail.com",
-    location: "Parbhani, India - 431401",
+    location: "Pune, Maharashtra, India",
     profileImage: "/profile.jpg",
+    statusBadge: "Application Trainee Intern @ TechTech",
     education: {
-      degree: "B.Tech in Computer Science and Engineering",
+      degree: "B.Tech in Computer Science and Engineering (Completed)",
       university: "Dr. Babasaheb Ambedkar Technological University (BATU), Lonere",
-      institute: "Shri Shivaji Institute Of Engineering and Management Studies, Parbhani"
+      institute: "Shri Shivaji Institute Of Engineering and Management Studies, Parbhani",
+      scoreSummary: "8th Sem: 9.2 SGPA | Total CGPA: 7.5+"
     },
     expertise: {
       focus: "Full-Stack Development",
-      stack: ["MongoDB", "Express.js", "React", "Node.js"],
+      stack: ["MongoDB", "Express.js", "React.js", "Node.js"],
       specialization: "MERN Stack"
     },
     leadership: {
-      role: "Technical Team Lead at DCODE Club (DDSC)",
-      skills: ["Full-Stack Development", "DSA", "Web Projects", "Peer Programming"],
+      role: "Application Trainee Intern @ TechTech (Pune) & Team Lead @ DDSC",
+      skills: ["MERN Stack Development", "React.js & Node.js", "Web & Mobile Testing", "Debugging & Deployment"],
       values: ["Clean Design", "Collaboration", "Continuous Learning"]
     }
   };
@@ -76,9 +90,9 @@ const About = () => {
               </div>
 
               {/* Status Badge */}
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-amber-500 hover:bg-amber-600 text-black px-6 py-2 rounded-full shadow-xl flex items-center gap-2 animate-fade-in-up transition-colors">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                <span className="font-semibold text-sm">Available for Projects</span>
+              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-amber-500 hover:bg-amber-600 text-black px-5 py-2 rounded-full shadow-xl flex items-center gap-2 animate-fade-in-up transition-colors whitespace-nowrap">
+                <Briefcase className="w-4 h-4 flex-shrink-0" />
+                <span className="font-semibold text-sm">{aboutData.statusBadge}</span>
               </div>
             </div>
           </div>
@@ -96,34 +110,37 @@ const About = () => {
                   </h3>
                 </div>
               </div>
-              <p className="text-xl font-semibold text-amber-500 mb-2">{aboutData.role}</p>
+              <p className="text-lg sm:text-xl font-semibold text-amber-500 mb-2">{aboutData.role}</p>
+              <p className="text-sm text-gray-400">{aboutData.headline}</p>
             </div>
 
             {/* Education Card */}
             <div className="bg-gray-900 backdrop-blur-sm rounded-2xl p-8 shadow-xl mb-6 border border-gray-800 hover:border-amber-500 hover:shadow-2xl hover:shadow-amber-500/20 transition-all duration-300">
               <div className="flex items-center gap-2 mb-4">
-                <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
-                </svg>
+                <GraduationCap className="w-6 h-6 text-amber-500" />
                 <h4 className="text-xl font-bold text-white">Education</h4>
               </div>
               <p className="text-gray-300 leading-relaxed mb-2">
                 <span className="font-semibold text-amber-500">{aboutData.education.degree}</span>
               </p>
-              <p className="text-gray-400 mb-1">
-                🎓 {aboutData.education.university}
+              <p className="text-gray-400 mb-1.5 flex items-start gap-2">
+                <Landmark className="w-4 h-4 text-amber-500 mt-1 flex-shrink-0" />
+                <span>{aboutData.education.university}</span>
               </p>
-              <p className="text-gray-400">
-                🏛️ {aboutData.education.institute}
+              <p className="text-gray-400 mb-3 flex items-start gap-2">
+                <Building2 className="w-4 h-4 text-amber-500 mt-1 flex-shrink-0" />
+                <span>{aboutData.education.institute}</span>
               </p>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-400 text-sm font-medium">
+                <Award className="w-4 h-4" />
+                <span>{aboutData.education.scoreSummary}</span>
+              </div>
             </div>
 
             {/* Expertise Card */}
             <div className="bg-gray-900 backdrop-blur-sm rounded-2xl p-8 shadow-xl mb-6 border border-gray-800 hover:border-amber-500 hover:shadow-2xl hover:shadow-amber-500/20 transition-all duration-300">
               <div className="flex items-center gap-2 mb-4">
-                <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd"/>
-                </svg>
+                <Code2 className="w-6 h-6 text-amber-500" />
                 <h4 className="text-xl font-bold text-white">Technical Expertise</h4>
               </div>
               <p className="text-gray-300 leading-relaxed mb-4">
@@ -141,13 +158,11 @@ const About = () => {
               </div>
             </div>
 
-            {/* Leadership Card */}
+            {/* Leadership & Experience Card */}
             <div className="bg-gray-900 backdrop-blur-sm rounded-2xl p-8 shadow-xl mb-6 border border-gray-800 hover:border-amber-500 hover:shadow-2xl hover:shadow-amber-500/20 transition-all duration-300">
               <div className="flex items-center gap-2 mb-4">
-                <svg className="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
-                </svg>
-                <h4 className="text-xl font-bold text-white">Leadership & Values</h4>
+                <Users className="w-6 h-6 text-amber-500" />
+                <h4 className="text-xl font-bold text-white">Experience &amp; Leadership</h4>
               </div>
               <p className="text-gray-300 leading-relaxed mb-3">
                 <span className="font-semibold text-amber-500">{aboutData.leadership.role}</span>
@@ -160,27 +175,19 @@ const About = () => {
             {/* Contact Info Card */}
             <div className="bg-amber-500 hover:bg-amber-600 rounded-2xl p-8 shadow-xl text-black transition-colors duration-300">
               <h4 className="text-xl font-bold mb-4 flex items-center gap-2">
-                <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                </svg>
+                <Mail className="w-6 h-6" />
                 Get in Touch
               </h4>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-black/20 rounded-full flex items-center justify-center">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                      <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                    </svg>
+                    <Mail className="w-5 h-5" />
                   </div>
                   <span className="font-medium">{aboutData.email}</span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-black/20 rounded-full flex items-center justify-center">
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd"/>
-                    </svg>
+                    <MapPin className="w-5 h-5" />
                   </div>
                   <span className="font-medium">{aboutData.location}</span>
                 </div>
@@ -190,7 +197,7 @@ const About = () => {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes spin-slow {
           from {
             transform: rotate(0deg);

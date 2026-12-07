@@ -1,4 +1,13 @@
 import React, { useState, useEffect } from "react";
+import {
+  CheckCircle2,
+  Loader2,
+  Mail,
+  MessageSquare,
+  Phone,
+  Send,
+  User,
+} from "lucide-react";
 
 // Color constants
 const ACCENT_ORANGE = "bg-amber-500";
@@ -60,9 +69,7 @@ export default function ContactSection() {
         {/* Heading */}
         <div className={`text-center mb-12 sm:mb-16 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
           <div className="flex items-center justify-center gap-3 mb-4">
-            <svg className="w-8 h-8 sm:w-10 sm:h-10 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-            </svg>
+            <Phone className="w-8 h-8 sm:w-10 sm:h-10 text-amber-500" />
             <h2 className={`text-3xl sm:text-4xl md:text-5xl font-bold ${WHITE_HEADING}`}>
               Get in <span className="text-amber-500">Touch</span>
             </h2>
@@ -111,15 +118,10 @@ export default function ContactSection() {
 
               {/* Floating Icons */}
               <div className="absolute -top-4 -right-4 bg-amber-500 rounded-full p-3 animate-bounce-slow shadow-lg">
-                <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                </svg>
+                <Mail className="w-6 h-6 text-black" />
               </div>
               <div className="absolute -bottom-4 -left-4 bg-orange-500 rounded-full p-3 animate-float shadow-lg">
-                <svg className="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                </svg>
+                <Phone className="w-6 h-6 text-black" />
               </div>
             </div>
           </div>
@@ -139,9 +141,7 @@ export default function ContactSection() {
                   className="w-full bg-gray-900/50 border-2 border-gray-800 rounded-lg px-12 py-3 sm:py-4 text-white placeholder-gray-500 
                     focus:border-amber-500 focus:outline-none transition-all duration-300 focus:bg-gray-900/70"
                 />
-                <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd"/>
-                </svg>
+                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" />
               </div>
 
               {/* Email Field */}
@@ -156,10 +156,7 @@ export default function ContactSection() {
                   className="w-full bg-gray-900/50 border-2 border-gray-800 rounded-lg px-12 py-3 sm:py-4 text-white placeholder-gray-500 
                     focus:border-amber-500 focus:outline-none transition-all duration-300 focus:bg-gray-900/70"
                 />
-                <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                </svg>
+                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" />
               </div>
 
               {/* Phone Field */}
@@ -173,9 +170,7 @@ export default function ContactSection() {
                   className="w-full bg-gray-900/50 border-2 border-gray-800 rounded-lg px-12 py-3 sm:py-4 text-white placeholder-gray-500 
                     focus:border-amber-500 focus:outline-none transition-all duration-300 focus:bg-gray-900/70"
                 />
-                <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                </svg>
+                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" />
               </div>
 
               {/* Message Field */}
@@ -190,9 +185,7 @@ export default function ContactSection() {
                   className="w-full bg-gray-900/50 border-2 border-gray-800 rounded-lg px-12 py-3 sm:py-4 text-white placeholder-gray-500 
                     focus:border-amber-500 focus:outline-none transition-all duration-300 focus:bg-gray-900/70 resize-none"
                 ></textarea>
-                <svg className="absolute left-4 top-4 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clipRule="evenodd"/>
-                </svg>
+                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-500 group-focus-within:text-amber-500 transition-colors" />
               </div>
 
               {/* Submit Button */}
@@ -205,26 +198,22 @@ export default function ContactSection() {
               >
                 {isSubmitting ? (
                   <>
-                    <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
+                    <Loader2 className="animate-spin h-5 w-5" />
                     Sending...
                   </>
                 ) : (
                   <>
                     Submit
-                    <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
-                    </svg>
+                    <Send className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
               </button>
 
               {/* Success Message */}
               {submitStatus === "success" && (
-                <div className="bg-green-500/10 border-2 border-green-500 rounded-lg p-4 text-green-500 text-center font-medium animate-fade-in">
-                  ✓ Message sent successfully! I'll get back to you soon.
+                <div className="bg-green-500/10 border-2 border-green-500 rounded-lg p-4 text-green-500 text-center font-medium animate-fade-in flex items-center justify-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 flex-shrink-0" />
+                  <span>Message sent successfully! I'll get back to you soon.</span>
                 </div>
               )}
             </div>
@@ -232,7 +221,7 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes float {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-15px); }

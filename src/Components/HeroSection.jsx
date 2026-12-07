@@ -1,4 +1,15 @@
 import React, { useEffect, useState } from "react";
+import {
+  Briefcase,
+  ChevronRight,
+  Code2,
+  GraduationCap,
+  Mail,
+  Sparkles,
+  Terminal,
+} from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { SiHackerrank, SiLeetcode } from "react-icons/si";
 
 // Color constants
 const ACCENT_ORANGE = "bg-amber-500";
@@ -10,19 +21,32 @@ const FULL_BLEED_BG = "bg-black";
 const HERO_DATA = {
   name: "Raheman",
   greeting: "Hi Folks, It's",
+  badge: "Application Trainee Intern @ TechTech",
+  headlineTags: [
+    "Application Trainee Intern @ TechTech",
+    "B.Tech CSE Graduate",
+    "MERN Stack Developer",
+    "React.js",
+    "Node.js",
+    "Team Lead @ DDSC",
+    "Software Development Engineer",
+  ],
   roles: [
-    "Frontend Developer",
-    "Backend Developer",
-    "Software Developer",
-    "Technical Team Lead DDSC",
-    "Full Stack Enthusiast",
+    "Application Trainee Intern @ TechTech",
+    "Software Development Engineer",
+    "MERN Stack Developer",
+    "React.js & Node.js Developer",
+    "Team Lead @ DDSC",
   ],
   about: {
-    position: "Technical Team Lead",
+    currentPosition: "Application Trainee Intern",
+    company: "TechTech",
+    degree: "B.Tech CSE Graduate",
+    leadershipPosition: "Team Lead",
     organization: "DCODE Club (DDSC)",
     organizationLink: "https://www.dcode.club/",
-    focus: "full stack development, DSA, web projects, and peer programming",
-    values: "clean design, collaboration, and continuous learning"
+    focus: "MERN stack development (React.js, Node.js), web & mobile testing, debugging, deployment, and scalable software engineering",
+    values: "clean design, collaboration, and continuous learning",
   },
   socials: [
     {
@@ -122,36 +146,15 @@ export default function HeroSection() {
     const iconClass = "w-5 h-5 sm:w-6 sm:h-6";
     switch (iconName) {
       case "github":
-        return (
-          <svg className={iconClass} fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-          </svg>
-        );
+        return <FaGithub className={iconClass} />;
       case "email":
-        return (
-          <svg className={iconClass} fill="currentColor" viewBox="0 0 20 20">
-            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-          </svg>
-        );
+        return <Mail className={iconClass} />;
       case "linkedin":
-        return (
-          <svg className={iconClass} fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-          </svg>
-        );
+        return <FaLinkedinIn className={iconClass} />;
       case "leetcode":
-        return (
-          <svg className={iconClass} fill="currentColor" viewBox="0 0 24 24">
-            <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
-          </svg>
-        );
+        return <SiLeetcode className={iconClass} />;
       case "hackerrank":
-        return (
-          <svg className={iconClass} fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.885-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V6.908h.701c.141 0 .254-.115.254-.258 0-.094-.049-.176-.123-.221L9.223 4.92c-.049-.063-.141-.109-.226-.109-.084 0-.16.045-.207.107L7.227 6.43c-.074.045-.123.127-.123.221 0 .143.113.258.256.258h.699v4.223c0 .142.115.258.255.258h4.629V14.25h-4.37v-.703c0-.143-.115-.258-.256-.258-.092 0-.174.049-.221.123L6.424 15.16c-.064.049-.109.141-.109.227 0 .084.047.16.107.207l1.51 1.564c.047.074.129.123.223.123.143 0 .258-.115.258-.256v-.701h4.629c.141 0 .258-.115.258-.258v-9.008c0-.143-.117-.258-.258-.258h-.748zm3.035 6.191c-.143 0-.256.115-.256.258v.701h-4.629V9.727h4.371v.703c0 .143.115.258.258.258.092 0 .174-.049.221-.123l1.672-1.748c.064-.049.109-.143.109-.227 0-.084-.045-.16-.105-.207l-1.512-1.564c-.047-.074-.129-.123-.223-.123-.143 0-.258.115-.258.256v.701h-4.629c-.142 0-.258.115-.258.258v9.008c0 .143.116.258.258.258h.748c.141 0 .258-.115.258-.258v-3.875h4.074v3.875h-.699c-.143 0-.256.115-.256.258 0 .092.049.174.123.221l1.672 1.508c.049.064.143.109.227.109s.16-.045.207-.107l1.563-1.51c.074-.047.123-.129.123-.223 0-.143-.115-.258-.258-.258h-.699V13.25c0-.143-.115-.258-.258-.258H17.33z"/>
-          </svg>
-        );
+        return <SiHackerrank className={iconClass} />;
       default:
         return null;
     }
@@ -170,27 +173,51 @@ export default function HeroSection() {
         <div className={`w-full lg:w-1/2 flex flex-col items-center lg:items-start transition-all duration-700 ${mounted ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
           {/* Greeting */}
           <div className="mb-3 sm:mb-4 text-center lg:text-left w-full">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-medium mb-3">
+              <Briefcase className="w-3.5 h-3.5" />
+              <span>{heroData.badge}</span>
+            </div>
             <p className="text-gray-400 text-sm sm:text-base md:text-lg mb-1 sm:mb-2">{heroData.greeting}</p>
             <h1 className={`text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold ${WHITE_HEADING} flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3`}>
               {heroData.name}
-              <span className="hero-animate-wave inline-block animate-none text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
-                👋
+              <span className="inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400">
+                <Terminal className="w-6 h-6 sm:w-7 sm:h-7" />
               </span>
             </h1>
           </div>
 
           {/* Typing Animation */}
-          <div className="mb-6 sm:mb-8 min-h-[2.5rem] sm:min-h-[3rem] text-center lg:text-left w-full">
+          <div className="mb-4 sm:mb-6 min-h-[2.5rem] sm:min-h-[3rem] text-center lg:text-left w-full">
             <span className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-amber-500 font-mono break-words">
               {typedRole}
               <span className="hero-animate-blink text-amber-500">|</span>
             </span>
           </div>
 
+          {/* Headline Role Pills */}
+          <div className="flex flex-wrap gap-2 mb-5 justify-center lg:justify-start w-full">
+            {heroData.headlineTags.map((tag, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gray-900 border border-gray-800 text-gray-300 hover:border-amber-500/50 hover:text-amber-400 transition-colors"
+              >
+                {idx === 1 ? (
+                  <GraduationCap className="w-3.5 h-3.5 text-amber-500" />
+                ) : (
+                  <Sparkles className="w-3 h-3 text-amber-500" />
+                )}
+                {tag}
+              </span>
+            ))}
+          </div>
+
           {/* Description */}
           <div className="mb-6 sm:mb-8 w-full">
             <p className="text-sm sm:text-base md:text-lg text-gray-300 leading-relaxed text-center lg:text-left max-w-2xl">
-              {heroData.about.position} at{" "}
+              <span className="text-amber-400 font-semibold">{heroData.about.currentPosition}</span> @{" "}
+              <span className="text-white font-semibold">{heroData.about.company}</span> &amp;{" "}
+              <span className="text-amber-400 font-semibold">{heroData.about.degree}</span>.{" "}
+              {heroData.about.leadershipPosition} at{" "}
               <a
                 href={heroData.about.organizationLink}
                 target="_blank"
@@ -238,9 +265,7 @@ export default function HeroSection() {
                 download={action.download}
               >
                 <span className="whitespace-nowrap">{action.text}</span>
-                <svg className="w-3 h-3 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
+                <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1 flex-shrink-0" />
               </a>
             ))}
           </div>
@@ -277,21 +302,17 @@ export default function HeroSection() {
             </div>
             
             {/* Floating Icons - Hidden on very small screens */}
-            <div className="hidden sm:block absolute top-5 md:top-10 -right-5 md:-right-10 bg-amber-500 rounded-full p-2 md:p-3 hero-animate-bounce-slow shadow-lg">
-              <svg className="w-4 h-4 md:w-6 md:h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clipRule="evenodd"/>
-              </svg>
+            <div className="hidden sm:block absolute top-5 md:top-10 -right-5 md:-right-10 bg-amber-500 rounded-full p-2.5 md:p-3 hero-animate-bounce-slow shadow-lg">
+              <Code2 className="w-4 h-4 md:w-6 md:h-6 text-black" />
             </div>
-            <div className="hidden sm:block absolute -bottom-3 md:-bottom-5 -left-5 md:-left-10 bg-orange-500 rounded-full p-2 md:p-3 hero-animate-float shadow-lg">
-              <svg className="w-4 h-4 md:w-6 md:h-6 text-black" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"/>
-              </svg>
+            <div className="hidden sm:block absolute -bottom-3 md:-bottom-5 -left-5 md:-left-10 bg-orange-500 rounded-full p-2.5 md:p-3 hero-animate-float shadow-lg">
+              <Terminal className="w-4 h-4 md:w-6 md:h-6 text-black" />
             </div>
           </div>
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes hero-blink {
           0%, 100% { opacity: 1; }
           50% { opacity: 0; }

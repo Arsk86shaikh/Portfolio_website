@@ -5,6 +5,7 @@ import "./App.css";
 import Navbar from "./Components/Navbar";
 import HeroSection from "./Components/HeroSection";
 import AboutSection from "./Components/AboutSection";
+import Experience from "./Components/Experience";
 import ContactSection from "./Components/ContactSection";
 import Footer from "./Components/Footer";
 import SkillsAbilities from "./Components/Skills&Abilities";
@@ -26,6 +27,7 @@ function App() {
               <>
                 <HeroSection />
                 <AboutSection />
+                <Experience />
                 <SkillsAbilities />
                 <Education />
                 <Projects />

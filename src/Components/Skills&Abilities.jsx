@@ -1,28 +1,40 @@
 import React, { useState } from 'react';
+import { FileCode2 } from 'lucide-react';
+import { FaNpm } from 'react-icons/fa';
+import { SiMongodb, SiTailwindcss, SiVercel } from 'react-icons/si';
+
+const CUSTOM_ICONS = {
+  'icon:tailwindcss': <SiTailwindcss className="w-12 h-12 text-sky-400" />,
+  'icon:ejs': <FileCode2 className="w-12 h-12 text-amber-500" />,
+  'icon:npm': <FaNpm className="w-12 h-12 text-red-500" />,
+  'icon:mongodb': <SiMongodb className="w-12 h-12 text-emerald-500" />,
+  'icon:vercel': <SiVercel className="w-11 h-11 text-white" />,
+};
 
 const SkillsAbilities = () => {
   const [activeCategory, setActiveCategory] = useState('All');
 
   const skills = [
     { name: "ReactJS", icon: "https://img.icons8.com/external-tal-revivo-color-tal-revivo/48/000000/external-react-a-javascript-library-for-building-user-interfaces-logo-color-tal-revivo.png", category: "Frontend" },
-    { name: "TailwindCSS", icon: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/48px-Tailwind_CSS_Logo.png", category: "Frontend" },
+    { name: "TailwindCSS", icon: "icon:tailwindcss", category: "Frontend" },
     { name: "Bootstrap", icon: "https://img.icons8.com/color/48/000000/bootstrap.png", category: "Frontend" },
     { name: "HTML5", icon: "https://img.icons8.com/color/48/000000/html-5--v1.png", category: "Frontend" },
     { name: "CSS3", icon: "https://img.icons8.com/color/48/000000/css3.png", category: "Frontend" },
     { name: "jQuery", icon: "https://img.icons8.com/ios-filled/48/1169ae/jquery.png", category: "Frontend" },
-    { name: "EJS", icon: "fas fa-file-code", category: "Frontend" },
+    { name: "EJS", icon: "icon:ejs", category: "Frontend" },
     { name: "Webpack", icon: "https://img.icons8.com/color/48/000000/webpack.png", category: "Frontend" },
     { name: "ExpressJS", icon: "https://img.icons8.com/fluency/48/000000/node-js.png", category: "Backend" },
     { name: "NodeJS", icon: "https://img.icons8.com/color/48/000000/nodejs.png", category: "Backend" },
     { name: "JS6+", icon: "https://img.icons8.com/color/48/000000/javascript--v1.png", category: "Backend" },
-    { name: "npm", icon: "fab fa-npm", category: "Backend" },
+    { name: "npm", icon: "icon:npm", category: "Backend" },
     { name: "TypeScript", icon: "https://img.icons8.com/color/48/000000/typescript.png", category: "Backend" },
     { name: "Postman", icon: "https://img.icons8.com/dusk/48/000000/postman-api.png", category: "Backend" },
-    {  name: "Supabase",icon: "https://avatars.githubusercontent.com/u/54469796?s=200&v=4",category: "Database"},
+    { name: "MongoDB", icon: "icon:mongodb", category: "Database" },
+    { name: "Supabase", icon: "https://avatars.githubusercontent.com/u/54469796?s=200&v=4", category: "Database" },
     { name: "MySQL", icon: "https://img.icons8.com/color/48/000000/mysql-logo.png", category: "Database" },
     { name: "PostgreSQL", icon: "https://img.icons8.com/color/48/000000/postgreesql.png", category: "Database" },
     { name: "Netlify", icon: "https://img.icons8.com/external-tal-revivo-shadow-tal-revivo/48/000000/external-netlify-a-cloud-computing-company-that-offers-hosting-and-serverless-backend-services-for-static-websites-logo-shadow-tal-revivo.png", category: "OtherTools" },
-    { name: "Vercel", icon: "fas fa-cloud", category: "OtherTools" },
+    { name: "Vercel", icon: "icon:vercel", category: "OtherTools" },
     { name: "Git VCS", icon: "https://img.icons8.com/color/48/000000/git.png", category: "OtherTools" },
     { name: "GitHub", icon: "https://img.icons8.com/glyph-neue/48/ffffff/github.png", category: "OtherTools" },
     { name: "JavaScript", icon: "https://img.icons8.com/color/48/000000/javascript--v1.png", category: "Programming" },
@@ -44,10 +56,8 @@ const SkillsAbilities = () => {
   };
 
   const renderIcon = (skill) => {
-    if (skill.icon.startsWith('fa')) {
-      return (
-        <i className={`${skill.icon} text-4xl ${skill.name === 'npm' ? 'text-red-600' : 'text-amber-500'}`}></i>
-      );
+    if (CUSTOM_ICONS[skill.icon]) {
+      return CUSTOM_ICONS[skill.icon];
     }
     return (
       <img 
@@ -60,12 +70,7 @@ const SkillsAbilities = () => {
 
   return (
     <div id='skillsection' className="min-h-screen bg-black text-white py-16 px-4 sm:px-6 lg:px-8">
-      <link 
-        rel="stylesheet" 
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-      />
-      
-      <div  className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
           <h1  className="text-5xl font-bold mb-4">
