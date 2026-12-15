@@ -13,6 +13,7 @@ import Education from "./Components/Eductions";
 import Projects from "./Components/Projects";
 import Certificates from "./Components/Certificates";
 import ScrollToTopButton from "./Components/ScrollToTopButton";
+import ThemeCustomizer from "./Components/ThemeCustomizer";
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
                 <Projects />
                 <Certificates />
                 <ContactSection />
+                <ThemeCustomizer />
                 <ScrollToTopButton />
               </>
             }

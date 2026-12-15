@@ -1,97 +1,115 @@
 import React from 'react';
-import { Building2, Calendar, Clock, FileText, Star } from 'lucide-react';
+import { Building2, Calendar, CheckCircle2, Clock, FileText, Star } from 'lucide-react';
+import { FaJava } from 'react-icons/fa';
 
 const Certificates = () => {
 
   // Certificates data structured in JSON
-const certificatesData = [
-  {
-    id: 1,
-    image: "https://img.icons8.com/fluency/96/certificate.png",  // HD & consistent
-    title: "Full Stack Web Development",
-    organization: "Government Registered Institute",
-    duration: "March 1 2024 - Sep 1 2024",
-    durationMonths: "6 Months",
-    description:
-      "Comprehensive full-stack web development program covering modern web technologies and best practices.",
-    skills: {
-      frontend: ["HTML5", "CSS3", "JavaScript ES6+", "jQuery", "Bootstrap", "React.js"],
-      backend: ["Node.js", "Express.js", "Middleware"],
-      database: ["PostgreSQL", "SQL"],
-      tools: ["Git", "GitHub", "Postman", "npm", "RESTful API"]
+  const certificatesData = [
+    {
+      id: 0,
+      icon: "java",
+      title: "Java Full Stack Development",
+      organization: "QSpiders (Test Yantra)",
+      duration: "Completed",
+      description:
+        "Completed comprehensive Java Full Stack Development training at QSpiders (Test Yantra), covering backend Java programming, database management, and modern frontend web technologies.",
+      skills: {
+        backend: ["Core Java", "Object-Oriented Programming", "Java Collections"],
+        database: ["SQL", "Database Management"],
+        frontend: ["HTML5", "CSS3", "JavaScript"]
+      },
+      buttons: [],
+      featured: true
     },
-    buttons: [{ text: "View Certificate", link: "/fullstack.pdf" }],
-    featured: true
-  },
 
-  {
-    id: 2,
-    image: "https://img.icons8.com/color/96/java-coffee-cup-logo.png", // correct HD Java icon
-    title: "Java Industrial Training",
-    organization: "CCA-Techno Private Limited",
-    duration: "May 8 2025 - June 8 2025",
-    durationMonths: "4 Weeks",
-    description:
-      "Intensive industrial training program focused on Java programming fundamentals and enterprise application development.",
-    skills: {
-      programming: ["Core Java", "Object-Oriented Programming", "Java Collections", "Exception Handling", "Multi-threading"]
+    {
+      id: 1,
+      image: "https://img.icons8.com/fluency/96/certificate.png",  // HD & consistent
+      title: "Full Stack Web Development",
+      organization: "Government Registered Institute",
+      duration: "March 1 2024 - Sep 1 2024",
+      durationMonths: "6 Months",
+      description:
+        "Comprehensive full-stack web development program covering modern web technologies and best practices.",
+      skills: {
+        frontend: ["HTML5", "CSS3", "JavaScript ES6+", "jQuery", "Bootstrap", "React.js"],
+        backend: ["Node.js", "Express.js", "Middleware"],
+        database: ["PostgreSQL", "SQL"],
+        tools: ["Git", "GitHub", "Postman", "npm", "RESTful API"]
+      },
+      buttons: [{ text: "View Certificate", link: "/fullstack.pdf" }],
+      featured: true
     },
-    buttons: [{ text: "View Certificate", link: "/java.jpg" }],
-    featured: true
-  },
 
-  {
-    id: 3,
-    image: "https://seeklogo.com/images/I/internshala-logo-5F4F5C0F38-seeklogo.com.png", // clean transparent Internshala logo
-    title: "Programming With Python",
-    organization: "Internshala Trainings",
-    duration: "March 8 2024 - May 8 2024",
-    durationMonths: "6 Weeks",
-    description:
-      "Completed a professional course in Python programming, mastering core concepts and advanced techniques for software development.",
-    skills: {
-      programming: ["Python Fundamentals", "Data Structures", "Object-Oriented Programming", "File Handling"]
+    {
+      id: 2,
+      image: "https://img.icons8.com/color/96/java-coffee-cup-logo.png", // correct HD Java icon
+      title: "Java Industrial Training",
+      organization: "CCA-Techno Private Limited",
+      duration: "May 8 2025 - June 8 2025",
+      durationMonths: "4 Weeks",
+      description:
+        "Intensive industrial training program focused on Java programming fundamentals and enterprise application development.",
+      skills: {
+        programming: ["Core Java", "Object-Oriented Programming", "Java Collections", "Exception Handling", "Multi-threading"]
+      },
+      buttons: [{ text: "View Certificate", link: "/java.jpg" }],
+      featured: true
     },
-    buttons: [
-      { text: "Certification", link: "/training.pdf" },
-      { text: "Award Certificate", link: "/awardstraining.pdf" }
-    ],
-    featured: false
-  },
 
-  {
-    id: 4,
-    image: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", // official AWS HQ logo
-    title: "Aspire AWS Internship",
-    organization: "Aspire For Her & AWS",
-    duration: "3 days",
-    description:
-      "Completed an internship with Aspire For Her and AWS, focusing on empowering women through innovative cloud solutions.",
-    skills: {
-      cloud: ["AWS Cloud Services", "Cloud Computing", "Cloud Solutions"]
+    {
+      id: 3,
+      image: "https://seeklogo.com/images/I/internshala-logo-5F4F5C0F38-seeklogo.com.png", // clean transparent Internshala logo
+      title: "Programming With Python",
+      organization: "Internshala Trainings",
+      duration: "March 8 2024 - May 8 2024",
+      durationMonths: "6 Weeks",
+      description:
+        "Completed a professional course in Python programming, mastering core concepts and advanced techniques for software development.",
+      skills: {
+        programming: ["Python Fundamentals", "Data Structures", "Object-Oriented Programming", "File Handling"]
+      },
+      buttons: [
+        { text: "Certification", link: "/training.pdf" },
+        { text: "Award Certificate", link: "/awardstraining.pdf" }
+      ],
+      featured: false
     },
-    buttons: [{ text: "Certification", link: "/certificate.pdf" }],
-    featured: false
-  },
 
-  {
-    id: 5,
-    image: "https://nxtwave.imgix.net/Images/Logo/NxtWave-Logo-Light.png", // official HD NxtWave logo
-    title: "NxtWave Programming Certification",
-    organization: "NxtWave",
-    duration: "2 days",
-    description:
-      "Successfully completed the NxtWave training program, mastering core programming concepts and practical application in real-world projects.",
-    skills: {
-      programming: ["Programming Fundamentals", "Problem Solving", "Project Development"]
+    {
+      id: 4,
+      image: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg", // official AWS HQ logo
+      title: "Aspire AWS Internship",
+      organization: "Aspire For Her & AWS",
+      duration: "3 days",
+      description:
+        "Completed an internship with Aspire For Her and AWS, focusing on empowering women through innovative cloud solutions.",
+      skills: {
+        cloud: ["AWS Cloud Services", "Cloud Computing", "Cloud Solutions"]
+      },
+      buttons: [{ text: "Certification", link: "/certificate.pdf" }],
+      featured: false
     },
-    buttons: [
-      { text: "Certification", link: "/nxtwave.pdf" },
-      { text: "Award", link: "/award.pdf" }
-    ],
-    featured: false
-  }
-];
+
+    {
+      id: 5,
+      image: "https://nxtwave.imgix.net/Images/Logo/NxtWave-Logo-Light.png", // official HD NxtWave logo
+      title: "NxtWave Programming Certification",
+      organization: "NxtWave",
+      duration: "2 days",
+      description:
+        "Successfully completed the NxtWave training program, mastering core programming concepts and practical application in real-world projects.",
+      skills: {
+        programming: ["Programming Fundamentals", "Problem Solving", "Project Development"]
+      },
+      buttons: [
+        { text: "Certification", link: "/nxtwave.pdf" },
+        { text: "Award", link: "/award.pdf" }
+      ],
+      featured: false
+    }
+  ];
 
 
   const getAllSkills = (skills) => {
@@ -119,11 +137,10 @@ const certificatesData = [
           {certificatesData.map((cert) => (
             <div
               key={cert.id}
-              className={`group relative bg-gray-900 rounded-2xl overflow-hidden border transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${
-                cert.featured 
-                  ? 'border-amber-500 shadow-lg shadow-amber-500/20' 
+              className={`group relative bg-gray-900 rounded-2xl overflow-hidden border transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 ${cert.featured
+                  ? 'border-amber-500 shadow-lg shadow-amber-500/20'
                   : 'border-gray-800 hover:border-amber-500 hover:shadow-amber-500/20'
-              }`}
+                }`}
             >
               {/* Featured Badge */}
               {cert.featured && (
@@ -137,14 +154,18 @@ const certificatesData = [
                 {/* Left Side - Image/Icon */}
                 <div className="md:w-1/3 bg-gray-800 p-8 flex items-center justify-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <img
-                    src={cert.image}
-                    alt={cert.title}
-                    className="w-24 h-24 object-contain transition-transform duration-500 group-hover:scale-110 relative z-10"
-                    onError={(e) => {
-                      e.target.src = 'https://img.icons8.com/color/96/000000/certificate.png';
-                    }}
-                  />
+                  {cert.icon === "java" ? (
+                    <FaJava className="w-24 h-24 text-amber-500 transition-transform duration-500 group-hover:scale-110 relative z-10" />
+                  ) : (
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-24 h-24 object-contain transition-transform duration-500 group-hover:scale-110 relative z-10"
+                      onError={(e) => {
+                        e.target.src = 'https://img.icons8.com/color/96/000000/certificate.png';
+                      }}
+                    />
+                  )}
                 </div>
 
                 {/* Right Side - Content */}
@@ -154,7 +175,7 @@ const certificatesData = [
                     <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-amber-500 transition-colors">
                       {cert.title}
                     </h3>
-                    
+
                     {/* Organization & Duration */}
                     <div className="flex flex-wrap gap-3 mb-3">
                       <span className="inline-flex items-center gap-1.5 text-sm text-gray-400">
@@ -204,18 +225,25 @@ const certificatesData = [
 
                   {/* Buttons */}
                   <div className="flex flex-wrap gap-3 mt-4">
-                    {cert.buttons.map((button, index) => (
-                      <a
-                        key={index}
-                        href={button.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-black px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-amber-500/30"
-                      >
-                        <FileText className="w-4 h-4" />
-                        {button.text}
-                      </a>
-                    ))}
+                    {cert.buttons.length > 0 ? (
+                      cert.buttons.map((button, index) => (
+                        <a
+                          key={index}
+                          href={button.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-black px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-amber-500/30"
+                        >
+                          <FileText className="w-4 h-4" />
+                          {button.text}
+                        </a>
+                      ))
+                    ) : (
+                      <span className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-2 rounded-lg font-semibold text-sm">
+                        <CheckCircle2 className="w-4 h-4" />
+                        Training Completed
+                      </span>
+                    )}
                   </div>
                 </div>
               </div>
@@ -233,7 +261,7 @@ const certificatesData = [
             <div className="text-gray-400">Total Certifications</div>
           </div>
           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center hover:border-amber-500 transition-all duration-300">
-            <div className="text-4xl font-bold text-amber-500 mb-2">2023-2025</div>
+            <div className="text-4xl font-bold text-amber-500 mb-2">2023-2026</div>
             <div className="text-gray-400">Active Learning Year</div>
           </div>
           <div className="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center hover:border-amber-500 transition-all duration-300">
